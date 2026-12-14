@@ -6,7 +6,12 @@
 
 Encabezados observados en la consulta real del 17/10/2026: `ID`, `Nombre`, `Barrio`, `Dirección`, `Latitud`, `Longitud`, `Tipología`, `Rango Precio`, `Especialidad`, `Horarios`, `Instagram`, `Descripción breve`. 29 filas. La normalización de esta entrega admite 21 para directorio y aparta 8; esto es una lectura de la fuente, no una verificación presencial independiente de los comercios.
 
-**Etiquetas de cada local (10/11/2026).** Cada local muestra Vintage, Segunda mano o Feria americana, y el filtro Tipo y Armá tu recorrido usan esas etiquetas. Salen de la Tipología: Boutique Vintage → Vintage; Tienda de segunda mano y Cadena de reventa → Segunda mano; Feria americana → Feria americana. Para sumar varias etiquetas a un local, agregá una columna **Clasificación** y escribilas separadas por coma (por ejemplo `Vintage, Segunda mano`): cuando la celda tiene algo, manda sobre la Tipología.
+**Etiquetas de cada local (10/11/2026).** Cada local muestra Vintage, Segunda mano o Feria americana, y el filtro Tipo y Armá tu recorrido usan esas etiquetas. Salen de la Tipología:
+- Lo que dice "vintage" (Boutique Vintage) → Vintage.
+- "Segunda mano" o "reventa" (Tienda de segunda mano, Cadena de reventa) → Segunda mano.
+- "Feria americana" → Feria americana.
+
+**Varias categorías en la Tipología (11/12/2026).** Se escriben separadas por coma, por ejemplo `Boutique Vintage, Feria americana`. El local suma una etiqueta por cada una y aparece al filtrar por cualquiera de ellas. Las etiquetas se muestran en el orden de la hoja. También se reconocen las ya cargadas con "y" (`Vintage y segunda mano`). Una Tipología sin ninguna de esas palabras (por ejemplo `Showroom`) no suma etiqueta, y el local solo aparece con el filtro en "Todos". La columna **Clasificación**, si se agrega y tiene algo, sigue mandando sobre la Tipología.
 
 ## Hojas que lee el sitio (18/11/2026)
 

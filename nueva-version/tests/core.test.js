@@ -44,6 +44,18 @@ test('cada local lleva sus etiquetas: de la columna Clasificación o, si falta, 
   assert.deepEqual(classify('Vintage, Segunda mano', 'Tienda de segunda mano'), ['Vintage', 'Segunda mano']);
   assert.deepEqual(normalizeStores([{ ...row, Clasificación: 'Segunda mano; Feria americana' }]).stores[0].clases, ['Segunda mano', 'Feria americana']);
 });
+test('la Tipología admite varias categorías separadas por coma y el local aparece con cualquiera de ellas', () => {
+  assert.deepEqual(classify('', 'Boutique Vintage, Feria americana'), ['Vintage', 'Feria americana']);
+  assert.deepEqual(classify('', 'Feria americana , Cadena de reventa'), ['Feria americana', 'Segunda mano']);
+  // Valores que ya están en la hoja Directorio, escritos con "y".
+  assert.deepEqual(classify('', 'Vintage y segunda mano'), ['Vintage', 'Segunda mano']);
+  assert.deepEqual(classify('', 'Vintage, segunda mano y feria americana'), ['Vintage', 'Segunda mano', 'Feria americana']);
+  assert.deepEqual(classify('', 'Showroom'), []);
+  const mixed = normalizeStores([{ ...row, 'Tipología': 'Tienda de segunda mano, Boutique Vintage' }]).stores[0];
+  assert.deepEqual(mixed.clases, ['Segunda mano', 'Vintage']);
+  for (const tipo of ['Vintage', 'Segunda mano']) assert.equal(matches(mixed, { tipo }), true);
+  assert.equal(matches(mixed, { tipo: 'Feria americana' }), false);
+});
 test('mensaje de WhatsApp del recorrido', () => assert.equal(shareText('https://example.com/?ruta=1'), 'Mirá el paseo que armé en Mapa Vintage:\nhttps://example.com/?ruta=1\n\n¿Vamos?\nArmá el tuyo en www.mapavintage.com.ar'));
 test('express genera como máximo dos paradas sin repetición', () => { const stops = generateRoute(stores, { mode: 'express' }); assert.equal(stops.length, 2); assert.equal(new Set(stops.map(s => s.id)).size, 2); });
 test('tarde respeta preferencias y distancia; no agrega extremo lejano', () => { const stops = generateRoute(stores, { mode: 'full', barrio: 'Prueba', tipo: 'Vintage' }); assert.equal(stops.length, 3); assert.ok(!stops.some(s => s.id === 'test-lejos')); assert.ok(totals(stops).minutes <= 240); });
