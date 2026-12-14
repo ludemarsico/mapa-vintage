@@ -1,13 +1,13 @@
-import { CONFIG } from './config.js?v=202611191205';
-import { fetchRows, normalizeStores, filterStores } from './data.js?v=202611191205';
-import { generateRoutes, alternatives, encodeRoute, restoreRoute, googleRoute, shareText } from './routes.js?v=202611191205';
-import { $, el, link } from './dom.js?v=202611191205';
-import { createMap } from './map.js?v=202611191205';
-import { initCare, initGlossary, initEditorial } from './editorial.js?v=202611191205';
-import { initForms } from './forms.js?v=202611191205';
-import { initHallazgo } from './hallazgo.js?v=202611191205';
-import { initViews } from './views.js?v=202611191205';
-import { initContact } from './contacto.js?v=202611191205';
+import { CONFIG } from './config.js?v=202612111813';
+import { fetchRows, normalizeStores, filterStores } from './data.js?v=202612111813';
+import { generateRoutes, alternatives, encodeRoute, restoreRoute, googleRoute, shareText } from './routes.js?v=202612111813';
+import { $, el, link } from './dom.js?v=202612111813';
+import { createMap } from './map.js?v=202612111813';
+import { initCare, initGlossary, initEditorial } from './editorial.js?v=202612111813';
+import { initForms } from './forms.js?v=202612111813';
+import { initHallazgo } from './hallazgo.js?v=202612111813';
+import { initViews } from './views.js?v=202612111813';
+import { initContact } from './contacto.js?v=202612111813';
 
 // Navegación y diálogos no dependen de Sheets ni del mapa.
 // Al volver a la vista Mapa, Leaflet recalcula su tamaño (estaba oculto).

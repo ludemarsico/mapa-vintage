@@ -1,9 +1,9 @@
-import { CONFIG } from './config.js?v=202611191205';
-import { CARE, GLOSSARY } from './content.js?v=202611191205';
-import { fetchRows, published, normalizeEvents, normalizeRegulars, safeImage, safeURL, validDate, receiverPosts } from './data.js?v=202611191205';
-import { $, el, link, picture, paragraphs } from './dom.js?v=202611191205';
-import { DEMO, DEMO_AGENDA, DEMO_WALL, DEMO_NOTES, demoStamp } from './demo.js?v=202611191205';
-import { aportesEndpoint } from './forms.js?v=202611191205';
+import { CONFIG } from './config.js?v=202612111813';
+import { CARE, GLOSSARY } from './content.js?v=202612111813';
+import { fetchRows, published, normalizeEvents, normalizeRegulars, safeImage, safeURL, validDate, receiverPosts } from './data.js?v=202612111813';
+import { $, el, link, picture, paragraphs } from './dom.js?v=202612111813';
+import { DEMO, DEMO_AGENDA, DEMO_WALL, DEMO_NOTES, demoStamp } from './demo.js?v=202612111813';
+import { aportesEndpoint } from './forms.js?v=202612111813';
 
 export function initGlossary() {
   const root = $('#glossary-files'), fallback = el('div', { id: 'glossary-fallback' });

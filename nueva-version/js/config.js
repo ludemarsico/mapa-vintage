@@ -63,8 +63,6 @@ export const CONFIG = {
   categories: ['Sastrería & Archivo', 'Denim & Streetwear 90s', 'Sin género / Oversized', 'Carteras, Calzado & Accesorios', 'Cuero & Tapados'],
   // Etiquetas de cada local. Un local puede tener varias.
   classes: ['Vintage', 'Segunda mano', 'Feria americana'],
-  // Respaldo cuando la columna Clasificación no existe o está vacía: la etiqueta sale de la Tipología.
-  classificationByType: { 'boutique vintage': ['Vintage'], 'tienda de segunda mano': ['Segunda mano'], 'cadena de reventa': ['Segunda mano'], 'feria americana': ['Feria americana'] },
   // Solo valores originales del formulario. "Evento" se distingue dentro de descripcion.
   formTypes: ['Boutique Vintage', 'Feria americana', 'Feria colectiva', 'Cadena de reventa'],
   pageSize: 10,

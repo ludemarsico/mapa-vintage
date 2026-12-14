@@ -1,4 +1,4 @@
-import { CONFIG, GARMENTS } from './config.js?v=202611191205';
+import { CONFIG, GARMENTS } from './config.js?v=202612111813';
 export const fold = value => String(value ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\s+/g, ' ').trim();
 // CSV RFC 4180: comas, comillas escapadas, CRLF y saltos de párrafo entre comillas.
 export function parseCSV(input) {
@@ -63,11 +63,15 @@ export function storeTags(value) {
   const extras = text.split(/[,;|]/).map(t => t.trim()).filter(Boolean);
   return { categorias, etiquetas: [...new Set([...categorias, ...extras])] };
 }
-// Columna Clasificación: puede sumar varias etiquetas ("Vintage, Segunda mano"). Vacía, se usa la Tipología.
+// Etiquetas del filtro Tipo. Salen de la Tipología, que puede traer varias categorías separadas por coma
+// ("Boutique Vintage, Feria americana"). También se reconocen las escritas con "y" ("Vintage y segunda mano").
+// Cada categoría suma su etiqueta, en el orden de la hoja. Si la columna Clasificación existe y tiene algo, manda sobre la Tipología.
+const CLASS_PATTERNS = [['Vintage', /\bvintage\b/], ['Segunda mano', /segunda mano|reventa|second hand|thrift/], ['Feria americana', /feria americana/]];
 export function classify(value, tipo) {
-  const v = fold(value);
-  if (!v) return [...(CONFIG.classificationByType[fold(tipo)] || [])];
-  return [/\bvintage\b/.test(v) && 'Vintage', /segunda mano|second hand|thrift/.test(v) && 'Segunda mano', /feria americana/.test(v) && 'Feria americana'].filter(Boolean);
+  const out = [];
+  for (const part of (fold(value) || fold(tipo)).split(/[,;|]/))
+    for (const [label, pattern] of CLASS_PATTERNS) if (pattern.test(part) && !out.includes(label)) out.push(label);
+  return out;
 }
 // La curaduría se hace en la hoja Directorio: todo local incluido ahí se publica.
 // Solo quedan afuera las filas que no se pueden mostrar: sin nombre o sin coordenadas para ubicarlas en el mapa.
